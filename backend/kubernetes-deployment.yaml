@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: astra-backend-deployment
+  labels:
+    app: astra-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: astra-backend
+  template:
+    metadata:
+      labels:
+        app: astra-backend
+    spec:
+      containers:
+      - name: astra-springboot-api
+        image: astrabritannia/backend-service:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:postgresql://astra-postgres-service:5432/astrabritannia"
+        - name: SPRING_DATASOURCE_USERNAME
+          value: "astra_admin"
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: "secure_space_password"
+        - name: SPRING_REDIS_HOST
+          value: "astra-redis-service"
+        - name: SPRING_RABBITMQ_HOST
+          value: "astra-rabbitmq-service"
+        resources:
+          limits:
+            cpu: "1"
+            memory: 1024Mi
+          requests:
+            cpu: "0.5"
+            memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: astra-backend-service
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 8080
+  selector:
+    app: astra-backend

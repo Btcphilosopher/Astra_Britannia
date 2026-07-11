@@ -1,0 +1,6 @@
+{
+  "name": "Astra Britannia",
+  "description": "The official enterprise mobile platform for Britain's leading aerospace company, Astra Britannia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
